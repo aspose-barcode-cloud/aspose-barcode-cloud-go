@@ -10,6 +10,4 @@ mkdir -p coverage
 
 go test -v -covermode=atomic -coverpkg=./barcode/... -coverprofile=coverage/coverage.out ./barcode/... ./test
 
-# `python`, or `python3` where only that exists (e.g. a stock Ubuntu 26.04).
-python="$(command -v python || command -v python3)"
-"${python}" scripts/coverage.py go coverage/coverage.out
+python scripts/coverage.py go coverage/coverage.out
