@@ -6,7 +6,7 @@ Batch barcode generation request.
 
 Name | Type | Description | Notes
 ---- | ---- | ----------- | -----
-**ArchiveFormat** | [***BatchArchiveFormat**](BatchArchiveFormat.md) | Format of the returned archive. Default value: Zip. | [optional] [default to ZIP]
+**ArchiveFormat** | [**BatchArchiveFormat**](BatchArchiveFormat.md) | Format of the returned archive. Default value: Zip. | [optional]
 **Items** | [**[]BatchGenerateItem**](BatchGenerateItem.md) | Barcodes to generate. A batch must contain between one and three items. |
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

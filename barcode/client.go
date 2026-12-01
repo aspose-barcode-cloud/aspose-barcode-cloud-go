@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"mime"
 	"mime/multipart"
 	"net/http"
 	netUrl "net/url"
@@ -296,8 +297,12 @@ func (c *APIClient) prepareRequest(
 }
 
 func (c *APIClient) decode(v interface{}, b []byte, contentType string) (err error) {
-	// Binary operations return raw bytes, including image and archive responses.
+	// Binary operations return raw bytes unless the response is a JSON, XML or
+	// text document, such as an error page from a proxy.
 	if data, ok := v.(*[]byte); ok {
+		if !isBinaryContentType(contentType) {
+			return fmt.Errorf("unexpected content type %q for a binary response", contentType)
+		}
 		*data = b
 		return nil
 	}
@@ -317,6 +322,30 @@ func (c *APIClient) decode(v interface{}, b []byte, contentType string) (err err
 	}
 
 	return errors.New("undefined response type")
+}
+
+// isBinaryContentType reports whether a response with contentType may hold the
+// raw bytes of an image or an archive. Only JSON, XML and text documents are
+// excluded, so any image (SVG included), application/octet-stream, archive
+// aliases such as application/x-gzip, and a missing or unparseable
+// Content-Type all count as binary.
+func isBinaryContentType(contentType string) bool {
+	// A malformed parameter, such as an unquoted file name with a space, still
+	// leaves a valid media type: ParseMediaType returns it with ErrInvalidMediaParameter.
+	mediaType, _, err := mime.ParseMediaType(contentType)
+	if err != nil && !errors.Is(err, mime.ErrInvalidMediaParameter) {
+		return true
+	}
+	switch {
+	case strings.HasPrefix(mediaType, "image/"):
+		return true
+	case strings.HasPrefix(mediaType, "text/"),
+		mediaType == "application/json", strings.HasSuffix(mediaType, "+json"),
+		mediaType == "application/xml", strings.HasSuffix(mediaType, "+xml"):
+		return false
+	default:
+		return true
+	}
 }
 
 // Set request body from an interface{}
