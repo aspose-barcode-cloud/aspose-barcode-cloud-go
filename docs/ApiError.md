@@ -6,9 +6,9 @@ Api Error.
 
 Name | Type | Description | Notes
 ---- | ---- | ----------- | -----
-**Code** | **NullableString** | Gets or sets api error code. |
-**Message** | **NullableString** | Gets or sets error message. |
-**Description** | **NullableString** | Gets or sets error description. | [optional]
+**Code** | **string** | Gets or sets api error code. |
+**Message** | **string** | Gets or sets error message. |
+**Description** | **string** | Gets or sets error description. | [optional]
 **DateTime** | **time.Time** | Gets or sets server datetime. | [optional]
 **InnerError** | [***ApiError**](ApiError.md) | Gets or sets inner error. | [optional]
 
